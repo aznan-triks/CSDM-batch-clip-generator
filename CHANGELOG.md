@@ -2517,7 +2517,7 @@ The old code sent CS2 to back once, then stopped. CS2 immediately regained focus
 
 ### Fixed: Mate POV — SteamID precision loss (complete rewrite)
 
-**Root cause**: `_parse_mate_positions` called `.to_numpy()` on a mixed int/float DataFrame (tick, steamid, X, Y, Z, yaw, pitch, team). NumPy upcasts the entire array to `float64`, which only has 53 bits of mantissa — not enough for 17-digit SteamID64 values. `int(float(76561198347183079))` silently becomes `76561198347183072` (off by 7). Every exact string comparison in `_find_best_mate_sid` was failing because tick_data keys were corrupted.
+**Root cause**: `_parse_mate_positions` called `.to_numpy()` on a mixed int/float DataFrame (tick, steamid, X, Y, Z, yaw, pitch, team). NumPy upcasts the entire array to `float64`, which only has 53 bits of mantissa — not enough for 17-digit SteamID64 values. `int(float(76561198000000007))` silently becomes `76561198000000000` (off by 7). Every exact string comparison in `_find_best_mate_sid` was failing because tick_data keys were corrupted.
 
 **What was happening in practice**:
 - Victim lookup `tick_data.get(str(victim_sid))` always returned `None` → mate search never ran → camera fell back to raw victim SID → wrong or random player spectated.

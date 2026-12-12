@@ -17,9 +17,9 @@ import csdm.config as c
 
 PACKAGE_ROOT = Path(c.__file__).resolve().parent.parent
 LEGACY = [
-    {"steam_id": "76561198972603349", "name": "CHEVRE", "label": "CHEVRE  (76561198972603349)"},
-    {"steam_id": "76561198987729644", "name": "TROIS SHOT GOOD", "label": "x"},
-    {"steam_id": "76561198972603349", "name": "CHEVRE", "label": "duplicate"},
+    {"steam_id": "76561198000000011", "name": "PLAYER_A", "label": "PLAYER_A  (76561198000000011)"},
+    {"steam_id": "76561198000000012", "name": "PLAYER_B", "label": "x"},
+    {"steam_id": "76561198000000011", "name": "PLAYER_A", "label": "duplicate"},
 ]
 
 
@@ -74,8 +74,8 @@ def test_legacy_players_are_imported_once_deduplicated(profile):
     _write(profile / "csdm_players.json", LEGACY)
     cfg = c.load_config()
     assert cfg["saved_players"] == [
-        {"steam_id": "76561198972603349", "name": "CHEVRE"},
-        {"steam_id": "76561198987729644", "name": "TROIS SHOT GOOD"},
+        {"steam_id": "76561198000000011", "name": "PLAYER_A"},
+        {"steam_id": "76561198000000012", "name": "PLAYER_B"},
     ]
     assert cfg["saved_players_imported"] is True
 

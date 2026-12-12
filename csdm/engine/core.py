@@ -5855,8 +5855,8 @@ class EngineMixin:
             # ── Extract SteamIDs at full int64 precision BEFORE to_numpy() ──
             # to_numpy() on a mixed int/float DataFrame upcasts everything to
             # float64, which only has 53 bits of mantissa — not enough for
-            # 17-digit SteamID64 values.  int(float(76561198347183079)) gives
-            # 76561198347183072 (off by 7).  By converting the SteamID column
+            # 17-digit SteamID64 values.  int(float(76561198000000007)) gives
+            # 76561198000000000 (off by 7).  By converting the SteamID column
             # to string while still in pandas (which preserves int64), we get
             # exact values that match the DB SteamID64s.
             sid_series = df[sid_col]

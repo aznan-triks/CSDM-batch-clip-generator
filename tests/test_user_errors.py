@@ -24,7 +24,7 @@ from csdm.engine.ports import CollectingPorts
 from csdm.engine.state import EngineStateMixin
 from csdm.errors import UserError, db_connect_message, report, user_message
 
-PG = {"pg_host": "10.0.0.9", "pg_port": "5432", "pg_user": "trois",
+PG = {"pg_host": "10.0.0.9", "pg_port": "5432", "pg_user": "postgres",
       "pg_pass": "s3cret-pass", "pg_db": "csdm"}
 
 # What a Python traceback or a raw exception repr looks like on screen.

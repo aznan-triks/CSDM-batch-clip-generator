@@ -61,7 +61,7 @@ const DB = {
     ["Other", ["Deathrun_goldfever", "Pvpro_aim_m4a1_v2"]],
   ],
   players: [
-    ["Trois (7656119…)", "76561198000000001", "Trois", "2026-09-20"],
+    ["PlayerOne (7656119…)", "76561198000000001", "PlayerOne", "2026-09-20"],
     ["Mate (7656119…)", "76561198000000002", "Mate", "2026-09-18"],
   ],
   tags: [
